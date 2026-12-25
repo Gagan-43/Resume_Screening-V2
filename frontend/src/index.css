@@ -1,9 +1,12 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #e5eefc;
-  background: linear-gradient(135deg, #07111f, #14253f);
-  line-height: 1.5;
-  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -12,76 +15,117 @@
 
 body {
   margin: 0;
+  min-width: 320px;
   min-height: 100vh;
+  background: #f4f7fb;
 }
 
-button,
-input,
-textarea {
+button, input, textarea {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
 .app-shell {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 32px 20px 60px;
+  max-width: 1180px;
+  margin: auto;
+  padding: 36px 24px 60px;
 }
 
 header {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #172033;
+}
+
+header p {
+  color: #68758a;
+  margin: 0;
 }
 
 .tabs {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .tabs button {
-  border: none;
-  padding: 10px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  background: #22324f;
-  color: #fff;
+  border: 1px solid #dce3ee;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: white;
+  color: #526078;
+  font-weight: 600;
 }
 
 .tabs button.active {
-  background: #4f8cff;
+  background: #2459d3;
+  color: white;
+  border-color: #2459d3;
 }
 
 .card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: white;
+  border: 1px solid #e3e9f2;
   border-radius: 16px;
-  padding: 24px;
-  backdrop-filter: blur(10px);
+  padding: 28px;
+  box-shadow: 0 8px 28px rgba(24, 42, 75, 0.05);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 21px;
 }
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #344158;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-input,
-textarea {
+input, textarea {
   width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #4b5875;
-  background: #0d182a;
-  color: white;
+  padding: 13px 14px;
+  border: 1px solid #d8e0ec;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #172033;
+  outline: none;
 }
 
-button {
-  background: #4f8cff;
+input:focus, textarea:focus {
+  border-color: #3974ed;
+  box-shadow: 0 0 0 3px rgba(57, 116, 237, 0.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button[type="submit"] {
+  background: #2459d3;
   color: white;
   border: none;
-  padding: 12px 16px;
-  border-radius: 10px;
-  cursor: pointer;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+button[type="submit"]:hover {
+  background: #1948b5;
 }
 
 button:disabled {
@@ -90,13 +134,55 @@ button:disabled {
 }
 
 .result-box {
-  margin-top: 20px;
-  background: rgba(0,0,0,0.2);
+  margin-top: 26px;
+  padding: 22px;
+  background: #f7f9fd;
+  border: 1px solid #e1e8f3;
   border-radius: 12px;
-  padding: 16px;
+}
+
+.result-box h3 {
+  margin-top: 0;
+  color: #172033;
+}
+
+.result-box p {
+  color: #526078;
+  line-height: 1.7;
+}
+
+.result-box strong {
+  color: #172033;
 }
 
 pre {
   white-space: pre-wrap;
   word-break: break-word;
+  background: #edf2fa;
+  padding: 14px;
+  border-radius: 8px;
+  color: #344158;
+  overflow-x: auto;
+}
+
+.hr-form {
+  margin-bottom: 28px;
+}
+
+@media (max-width: 650px) {
+  .app-shell {
+    padding: 24px 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
 }
